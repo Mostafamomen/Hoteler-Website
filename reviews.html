@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ابدأ رأيك - Hoteler</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e40af',
+                        secondary: '#f59e0b',
+                        accent: '#10b981'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-2xl font-bold text-primary">Hoteler</h1>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-8 space-x-reverse">
+                    <a href="index.html" class="text-gray-700 hover:text-primary transition-colors">الرئيسية</a>
+                    <a href="register.html" class="text-gray-700 hover:text-primary transition-colors">تسجيل الشركة</a>
+                    <a href="login.html" class="text-gray-700 hover:text-primary transition-colors">تسجيل دخول</a>
+                    <a href="create-order.html" class="text-gray-700 hover:text-primary transition-colors">إنشاء طلب</a>
+                    <a href="contact.html" class="text-gray-700 hover:text-primary transition-colors">تواصل معنا</a>
+                    <a href="reviews.html" class="text-primary font-medium">ابدأ رأيك</a>
+                </nav>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-gray-700 hover:text-primary">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation -->
+            <div id="mobile-menu" class="hidden md:hidden pb-4">
+                <nav class="space-y-2">
+                    <a href="index.html" class="block text-gray-700 hover:text-primary transition-colors py-2">الرئيسية</a>
+                    <a href="register.html" class="block text-gray-700 hover:text-primary transition-colors py-2">تسجيل الشركة</a>
+                    <a href="login.html" class="block text-gray-700 hover:text-primary transition-colors py-2">تسجيل دخول</a>
+                    <a href="create-order.html" class="block text-gray-700 hover:text-primary transition-colors py-2">إنشاء طلب</a>
+                    <a href="contact.html" class="block text-gray-700 hover:text-primary transition-colors py-2">تواصل معنا</a>
+                    <a href="reviews.html" class="block text-primary font-medium py-2">ابدأ رأيك</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Page Header -->
+        <div class="text-center mb-12">
+            <h1 class="text-4xl font-bold text-gray-900 mb-4">ابدأ رأيك عن خدمتنا</h1>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">شاركنا تجربتك مع منصة Hoteler وساعدنا في تحسين خدماتنا. آراؤكم مهمة جداً لنا!</p>
+        </div>
+
+        <!-- Add Review Form -->
+        <div class="bg-white rounded-lg shadow-md p-8 mb-12">
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">أضف رأيك</h2>
+            <form id="review-form" class="space-y-6">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="reviewer-name" class="block text-sm font-medium text-gray-700 mb-2">الاسم الكامل *</label>
+                        <input type="text" id="reviewer-name" name="reviewer-name" required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                    </div>
+                    <div>
+                        <label for="company-name" class="block text-sm font-medium text-gray-700 mb-2">اسم الشركة/المؤسسة *</label>
+                        <input type="text" id="company-name" name="company-name" required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="position" class="block text-sm font-medium text-gray-700 mb-2">المنصب الوظيفي *</label>
+                        <select id="position" name="position" required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <option value="">اختر المنصب</option>
+                            <option value="manager">مدير عام</option>
+                            <option value="purchasing-manager">مدير المشتريات</option>
+                            <option value="chef">شيف</option>
+                            <option value="f&b-manager">مدير الأغذية والمشروبات</option>
+                            <option value="operations-manager">مدير العمليات</option>
+                            <option value="other">أخرى</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="experience-duration" class="block text-sm font-medium text-gray-700 mb-2">مدة الاستخدام *</label>
+                        <select id="experience-duration" name="experience-duration" required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <option value="">اختر المدة</option>
+                            <option value="less-than-1-month">أقل من شهر</option>
+                            <option value="1-3-months">1-3 أشهر</option>
+                            <option value="3-6-months">3-6 أشهر</option>
+                            <option value="6-12-months">6-12 شهر</option>
+                            <option value="more-than-1-year">أكثر من سنة</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="rating" class="block text-sm font-medium text-gray-700 mb-2">التقييم العام *</label>
+                    <div class="flex items-center space-x-2 space-x-reverse">
+                        <div class="flex space-x-1 space-x-reverse">
+                            <input type="radio" id="star5" name="rating" value="5" class="hidden" required>
+                            <label for="star5" class="text-3xl text-gray-300 hover:text-yellow-400 cursor-pointer transition-colors">★</label>
+                            
+                            <input type="radio" id="star4" name="rating" value="4" class="hidden">
+                            <label for="star4" class="text-3xl text-gray-300 hover:text-yellow-400 cursor-pointer transition-colors">★</label>
+                            
+                            <input type="radio" id="star3" name="rating" value="3" class="hidden">
+                            <label for="star3" class="text-3xl text-gray-300 hover:text-yellow-400 cursor-pointer transition-colors">★</label>
+                            
+                            <input type="radio" id="star2" name="rating" value="2" class="hidden">
+                            <label for="star2" class="text-3xl text-gray-300 hover:text-yellow-400 cursor-pointer transition-colors">★</label>
+                            
+                            <input type="radio" id="star1" name="rating" value="1" class="hidden">
+                            <label for="star1" class="text-3xl text-gray-300 hover:text-yellow-400 cursor-pointer transition-colors">★</label>
+                        </div>
+                        <span id="rating-text" class="text-gray-600 mr-2">اختر التقييم</span>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="review-title" class="block text-sm font-medium text-gray-700 mb-2">عنوان الرأي *</label>
+                    <input type="text" id="review-title" name="review-title" required
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                        placeholder="مثال: تجربة ممتازة مع منصة Hoteler">
+                </div>
+
+                <div>
+                    <label for="review-content" class="block text-sm font-medium text-gray-700 mb-2">تفاصيل الرأي *</label>
+                    <textarea id="review-content" name="review-content" rows="5" required
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent resize-none"
+                        placeholder="شاركنا تجربتك التفصيلية مع المنصة، ما الذي أعجبك وما الذي يمكن تحسينه..."></textarea>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="best-feature" class="block text-sm font-medium text-gray-700 mb-2">أفضل ميزة</label>
+                        <select id="best-feature" name="best-feature"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <option value="">اختر الميزة</option>
+                            <option value="ease-of-use">سهولة الاستخدام</option>
+                            <option value="time-saving">توفير الوقت</option>
+                            <option value="cost-saving">توفير التكاليف</option>
+                            <option value="transparency">الشفافية</option>
+                            <option value="support">الدعم الفني</option>
+                            <option value="reports">التقارير</option>
+                            <option value="integration">التكامل مع الأنظمة</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="improvement-area" class="block text-sm font-medium text-gray-700 mb-2">مجال للتحسين</label>
+                        <select id="improvement-area" name="improvement-area"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <option value="">اختر المجال</option>
+                            <option value="user-interface">واجهة المستخدم</option>
+                            <option value="features">الميزات</option>
+                            <option value="performance">الأداء</option>
+                            <option value="support">الدعم الفني</option>
+                            <option value="pricing">الأسعار</option>
+                            <option value="mobile-app">التطبيق المحمول</option>
+                            <option value="none">لا يوجد</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="flex items-center">
+                    <input type="checkbox" id="recommend" name="recommend" class="ml-2">
+                    <label for="recommend" class="text-sm text-gray-700">أوصي بالمنصة لغيري</label>
+                </div>
+
+                <button type="submit" 
+                    class="w-full bg-primary text-white py-3 px-6 rounded-lg font-medium hover:bg-blue-700 transition-colors flex items-center justify-center">
+                    <i class="fas fa-paper-plane ml-2"></i>
+                    إرسال الرأي
+                </button>
+            </form>
+        </div>
+
+        <!-- Reviews Display -->
+        <div class="bg-white rounded-lg shadow-md p-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">آراء العملاء</h2>
+            
+            <!-- Reviews Filter -->
+            <div class="flex flex-wrap gap-4 mb-6">
+                <button class="filter-btn active bg-primary text-white px-4 py-2 rounded-lg text-sm font-medium" data-filter="all">جميع الآراء</button>
+                <button class="filter-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-300" data-filter="5">5 نجوم</button>
+                <button class="filter-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-300" data-filter="4">4 نجوم</button>
+                <button class="filter-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-300" data-filter="3">3 نجوم</button>
+            </div>
+
+            <!-- Reviews List -->
+            <div id="reviews-container" class="space-y-6">
+                <!-- Review items will be loaded here -->
+            </div>
+
+            <!-- Load More Button -->
+            <div class="text-center mt-8">
+                <button id="load-more-btn" class="bg-gray-200 text-gray-700 px-6 py-3 rounded-lg font-medium hover:bg-gray-300 transition-colors">
+                    تحميل المزيد من الآراء
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">Hoteler</h3>
+                    <p class="text-gray-400">منصة متكاملة لإدارة سلسلة التوريد في قطاع الضيافة</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">الخدمات</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">إدارة الطلبات</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">إدارة الموردين</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">التقارير والتحليلات</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">التكامل مع الأنظمة</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">الدعم</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">المركز المساعدة</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">الدعم الفني</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">الأسئلة الشائعة</a></li>
+                        <li><a href="contact.html" class="hover:text-white transition-colors">تواصل معنا</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">الشركة</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">من نحن</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">الوظائف</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">الخصوصية</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">الشروط والأحكام</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Hoteler. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/reviews.js"></script>
+</body>
+</html> 

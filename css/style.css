@@ -1,0 +1,271 @@
+/* Custom CSS for Hoteler Platform */
+
+/* RTL Support */
+[dir="rtl"] {
+    direction: rtl;
+    text-align: right;
+}
+
+/* Custom Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* Animation Classes */
+.fade-in-up {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.slide-in-right {
+    animation: slideInRight 0.6s ease-out;
+}
+
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+/* Custom Button Styles */
+.btn-primary {
+    @apply bg-primary hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105;
+}
+
+.btn-secondary {
+    @apply bg-secondary hover:bg-yellow-600 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105;
+}
+
+.btn-accent {
+    @apply bg-accent hover:bg-green-600 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105;
+}
+
+/* Form Styles */
+.form-input {
+    @apply w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300;
+}
+
+.form-input:focus {
+    @apply shadow-lg;
+}
+
+.form-select {
+    @apply w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300;
+}
+
+/* Card Styles */
+.card {
+    @apply bg-white rounded-lg shadow-lg p-6 transition-all duration-300 hover:shadow-xl;
+}
+
+.card-hover {
+    @apply transform hover:scale-105 transition-all duration-300;
+}
+
+/* Progress Bar */
+.progress-bar {
+    @apply w-full bg-gray-200 rounded-full h-2 overflow-hidden;
+}
+
+.progress-fill {
+    @apply bg-primary h-2 rounded-full transition-all duration-500;
+}
+
+/* File Upload Area */
+.file-upload-area {
+    @apply border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-primary transition-colors cursor-pointer;
+}
+
+.file-upload-area:hover {
+    @apply bg-gray-50;
+}
+
+.file-upload-area.dragover {
+    @apply border-primary bg-blue-50;
+}
+
+/* OTP Input Styles */
+.otp-input {
+    @apply w-12 h-12 text-center border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300;
+}
+
+.otp-input:focus {
+    @apply shadow-lg transform scale-105;
+}
+
+/* Product Row Styles */
+.product-row {
+    @apply bg-gray-50 rounded-lg p-4 border border-gray-200 hover:border-primary transition-all duration-300;
+}
+
+.product-row:hover {
+    @apply shadow-md;
+}
+
+/* Notification Styles */
+.notification {
+    @apply fixed top-4 right-4 z-50 p-4 rounded-lg shadow-lg transition-all duration-300 transform;
+}
+
+.notification.success {
+    @apply bg-green-500 text-white;
+}
+
+.notification.error {
+    @apply bg-red-500 text-white;
+}
+
+.notification.warning {
+    @apply bg-yellow-500 text-white;
+}
+
+.notification.info {
+    @apply bg-blue-500 text-white;
+}
+
+/* Loading Spinner */
+.spinner {
+    @apply inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .container {
+        @apply px-4;
+    }
+    
+    .card {
+        @apply p-4;
+    }
+    
+    .btn-primary,
+    .btn-secondary,
+    .btn-accent {
+        @apply px-4 py-2 text-sm;
+    }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    .dark-mode {
+        @apply bg-gray-900 text-white;
+    }
+    
+    .dark-mode .card {
+        @apply bg-gray-800 border-gray-700;
+    }
+    
+    .dark-mode .form-input,
+    .dark-mode .form-select {
+        @apply bg-gray-800 border-gray-600 text-white;
+    }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    @apply bg-gray-100;
+}
+
+::-webkit-scrollbar-thumb {
+    @apply bg-gray-400 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-500;
+}
+
+/* Focus Styles for Accessibility */
+*:focus {
+    @apply outline-none ring-2 ring-primary ring-opacity-50;
+}
+
+/* Print Styles */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    
+    .print-only {
+        display: block !important;
+    }
+}
+
+/* Custom Utility Classes */
+.text-gradient {
+    @apply bg-gradient-to-r from-primary to-blue-600 bg-clip-text text-transparent;
+}
+
+.bg-gradient-primary {
+    @apply bg-gradient-to-br from-primary to-blue-800;
+}
+
+.border-gradient {
+    @apply border-2 border-transparent bg-gradient-to-r from-primary to-blue-600 bg-clip-border;
+}
+
+/* Hover Effects */
+.hover-lift {
+    @apply transition-transform duration-300 hover:transform hover:-translate-y-1;
+}
+
+.hover-glow {
+    @apply transition-shadow duration-300 hover:shadow-lg hover:shadow-primary/25;
+}
+
+/* Custom Icons */
+.icon-large {
+    @apply text-4xl;
+}
+
+.icon-medium {
+    @apply text-2xl;
+}
+
+.icon-small {
+    @apply text-lg;
+}
+
+/* Status Indicators */
+.status-pending {
+    @apply text-yellow-600 bg-yellow-100 px-2 py-1 rounded-full text-xs font-medium;
+}
+
+.status-approved {
+    @apply text-green-600 bg-green-100 px-2 py-1 rounded-full text-xs font-medium;
+}
+
+.status-rejected {
+    @apply text-red-600 bg-red-100 px-2 py-1 rounded-full text-xs font-medium;
+}
+
+.status-processing {
+    @apply text-blue-600 bg-blue-100 px-2 py-1 rounded-full text-xs font-medium;
+} 
